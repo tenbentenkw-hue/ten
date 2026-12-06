@@ -10,19 +10,19 @@ const { workshop } = Astro.props;
 const { title, category, tag, duration, price, capacity, summary } = workshop.data;
 
 const categoryColor: Record<string, string> = {
-  パン教室: "bg-roast/15 text-roast-dark",
+  パン教室: "bg-roast/10 text-roast-dark",
   コーヒー教室: "bg-bark/10 text-bark",
-  お茶教室: "bg-leaf/15 text-leaf-dark",
+  お茶教室: "bg-leaf/10 text-leaf-dark",
   クラフト教室: "bg-roast-dark/10 text-roast-dark",
 };
 ---
 
 <a
   href={url(`/workshops/${workshop.id}/`)}
-  class="group block rounded-2xl border border-bark/10 bg-white/60 p-6 transition-shadow hover:shadow-lg"
+  class="group block border border-bark/15 bg-cream p-6 transition-colors hover:border-bark"
 >
   <div class="flex items-center gap-2">
-    <span class={`rounded-full px-3 py-1 text-xs font-bold ${categoryColor[category] ?? "bg-bark/10 text-bark"}`}>
+    <span class={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${categoryColor[category] ?? "bg-bark/10 text-bark"}`}>
       {category}
     </span>
     {tag && <span class="text-xs text-bark-light">{tag}</span>}

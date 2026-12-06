@@ -14,11 +14,11 @@ import { url } from "../utils/url";
       店内の焙煎機で少量ずつ煎り上げた豆を量り売りしています。焙煎度合いによる味の違いは下のフレーバーマップをご参考に、店頭でもお好みに合わせてご案内しています。
     </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-4 rounded-2xl bg-cream-dark px-6 py-5">
+    <div class="mt-8 flex flex-wrap items-center gap-4 border border-bark/15 bg-cream-dark px-6 py-5">
       <p class="text-sm text-bark-light">どの豆が合うか迷ったら、カンタンな質問に答えるだけの診断もどうぞ。</p>
       <a
         href={url("/coffee-quiz/")}
-        class="rounded-full bg-bark px-5 py-2 text-xs font-bold text-cream hover:bg-roast-dark"
+        class="border border-bark bg-bark px-5 py-2 text-xs font-bold uppercase tracking-wider text-cream transition-colors hover:bg-cream hover:text-bark"
       >
         コーヒータイプ診断をしてみる →
       </a>
@@ -36,11 +36,11 @@ import { url } from "../utils/url";
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {
         beans.map((bean) => (
-          <div class="flex gap-4 rounded-2xl border border-bark/10 bg-white/60 p-5">
+          <div class="flex gap-4 border border-bark/15 bg-cream p-5 transition-colors hover:border-bark">
             <BeanIcon class={`h-12 w-12 flex-shrink-0 ${roastIconColor[bean.roast]}`} />
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <span class={`rounded-full px-3 py-1 text-xs font-bold ${roastColor[bean.roast]}`}>
+                <span class={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${roastColor[bean.roast]}`}>
                   {bean.roast}
                 </span>
                 <span class="whitespace-nowrap text-sm font-bold text-bark">{bean.price}</span>

@@ -5,14 +5,15 @@
   --font-serif-jp: "Zen Old Mincho", "Noto Serif JP", serif;
   --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
 
-  --color-cream: #faf6ef;
-  --color-cream-dark: #f0e8da;
-  --color-bark: #3f2f22;
-  --color-bark-light: #6b5644;
-  --color-roast: #a9693f;
-  --color-roast-dark: #7c4a28;
-  --color-leaf: #7c8a5e;
-  --color-leaf-dark: #5c6a42;
+  /* 紙のような白 / インクのような黒 + 差し色の赤茶・スレートブルー */
+  --color-cream: #fafaf8;
+  --color-cream-dark: #ededea;
+  --color-bark: #141414;
+  --color-bark-light: #555555;
+  --color-roast: #c2401f;
+  --color-roast-dark: #8f2c13;
+  --color-leaf: #35506b;
+  --color-leaf-dark: #22384c;
 }
 
 html {

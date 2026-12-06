@@ -29,19 +29,19 @@ const beansJson = JSON.stringify(
       全{quizQuestions.length}問。今の気分やシチュエーションに答えるだけで、おすすめの一杯をご提案します。
     </p>
 
-    <div class="mt-8 h-1.5 w-full overflow-hidden rounded-full bg-cream-dark">
-      <div id="quiz-progress-bar" class="h-full w-0 rounded-full bg-roast-dark transition-all duration-300"></div>
+    <div class="mt-8 h-1 w-full overflow-hidden bg-cream-dark">
+      <div id="quiz-progress-bar" class="h-full w-0 bg-roast-dark transition-all duration-300"></div>
     </div>
 
     <div id="quiz-questions" class="mt-10 min-h-[220px]"></div>
 
     <div id="quiz-result" class="mt-10 hidden">
-      <div class="rounded-2xl border border-bark/10 bg-white/70 p-6">
+      <div class="border border-bark/15 bg-cream p-6">
         <p class="text-xs font-bold text-bark-light">あなたへのおすすめは</p>
         <div class="mt-4 flex items-start gap-4">
           <BeanIcon id="quiz-result-icon" class="h-16 w-16 flex-shrink-0 text-bark" />
           <div>
-            <span id="quiz-result-roast" class="rounded-full bg-bark/10 px-3 py-1 text-xs font-bold text-bark">
+            <span id="quiz-result-roast" class="bg-bark/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-bark">
               &nbsp;
             </span>
             <p id="quiz-result-name" class="mt-2 font-display text-xl text-bark"></p>
@@ -52,7 +52,7 @@ const beansJson = JSON.stringify(
         <button
           id="quiz-restart"
           type="button"
-          class="mt-6 rounded-full border border-bark px-5 py-2 text-xs font-bold text-bark hover:bg-cream-dark"
+          class="mt-6 border border-bark px-5 py-2 text-xs font-bold uppercase tracking-wider text-bark transition-colors hover:bg-bark hover:text-cream"
         >
           もう一度診断する
         </button>
@@ -125,7 +125,7 @@ const beansJson = JSON.stringify(
             <button
               type="button"
               data-option-index="${i}"
-              class="rounded-xl border border-bark/15 bg-white/60 px-5 py-4 text-left text-sm text-bark transition-colors hover:border-roast hover:bg-cream-dark"
+              class="border border-bark/15 bg-cream px-5 py-4 text-left text-sm text-bark transition-colors hover:border-bark hover:bg-cream-dark"
             >
               ${opt.label}
             </button>
@@ -182,7 +182,7 @@ const beansJson = JSON.stringify(
       if (noteEl) noteEl.textContent = bean.note;
       if (roastEl) {
         roastEl.textContent = bean.roast;
-        roastEl.className = `rounded-full px-3 py-1 text-xs font-bold ${roastBadgeClass[bean.roast]}`;
+        roastEl.className = `px-3 py-1 text-xs font-bold uppercase tracking-wider ${roastBadgeClass[bean.roast]}`;
       }
       if (iconEl) {
         iconEl.setAttribute("class", `h-16 w-16 flex-shrink-0 ${roastIconClass[bean.roast]}`);

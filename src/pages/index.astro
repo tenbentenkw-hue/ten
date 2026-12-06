@@ -13,18 +13,18 @@ const featuredWorkshops = (await getCollection("workshops"))
 <Layout title="トップページ">
   <!-- Hero -->
   <section class="mx-auto max-w-5xl px-6 pb-16 pt-20 text-center">
-    <p class="text-sm tracking-[0.3em] text-roast-dark">{SITE.nameEn}</p>
-    <h1 class="mt-4 font-display text-3xl leading-relaxed text-bark md:text-5xl">
+    <p class="text-sm tracking-[0.4em] text-roast-dark">{SITE.nameEn}</p>
+    <h1 class="mt-4 font-display text-4xl leading-[1.3] tracking-wide text-bark md:text-6xl">
       {SITE.tagline}で、<br class="md:hidden" />焙煎を待つ、余白の時間を。
     </h1>
     <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-bark-light md:text-base">
       代々受け継がれてきた家を舞台に、焙煎コーヒーやお茶、パン教室などのワークショップを通して、いろんな人がゆるやかに行き交う場所をつくっています。
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href={url("/workshops/")} class="rounded-full bg-bark px-6 py-3 text-sm font-bold text-cream hover:bg-roast-dark">
+      <a href={url("/workshops/")} class="border border-bark bg-bark px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-cream hover:text-bark">
         ワークショップを見る
       </a>
-      <a href={url("/coffee/")} class="rounded-full border border-bark px-6 py-3 text-sm font-bold text-bark hover:bg-cream-dark">
+      <a href={url("/coffee/")} class="border border-bark px-6 py-3 text-sm font-bold text-bark transition-colors hover:bg-bark hover:text-cream">
         コーヒー豆を見る
       </a>
     </div>
@@ -32,20 +32,20 @@ const featuredWorkshops = (await getCollection("workshops"))
 
   <!-- Concept -->
   <section class="bg-cream-dark py-16">
-    <div class="mx-auto grid max-w-5xl gap-8 px-6 md:grid-cols-3">
-      <div class="rounded-2xl bg-white/60 p-6">
+    <div class="mx-auto grid max-w-5xl gap-px bg-bark/15 px-6 md:grid-cols-3">
+      <div class="border-t-2 border-roast-dark bg-cream p-6">
         <p class="font-display text-lg text-roast-dark">01 / 家</p>
         <p class="mt-2 text-sm leading-relaxed text-bark-light">
           代々受け継がれてきたこの家で、焙煎やお茶、ものづくりという営みを、時代に合わせて形を変えながら続けています。
         </p>
       </div>
-      <div class="rounded-2xl bg-white/60 p-6">
+      <div class="border-t-2 border-roast-dark bg-cream p-6">
         <p class="font-display text-lg text-roast-dark">02 / 入り口</p>
         <p class="mt-2 text-sm leading-relaxed text-bark-light">
           コーヒーやお茶、ワークショップは、人が集まるための入り口。それ自体が目的というより、顔を合わせるきっかけでありたいと考えています。
         </p>
       </div>
-      <div class="rounded-2xl bg-white/60 p-6">
+      <div class="border-t-2 border-roast-dark bg-cream p-6">
         <p class="font-display text-lg text-roast-dark">03 / 余白</p>
         <p class="mt-2 text-sm leading-relaxed text-bark-light">
           焙煎を待つ20〜30分。急がず構えず過ごすその時間の中に、ふとした会話や発見が生まれたらと思っています。
@@ -67,12 +67,12 @@ const featuredWorkshops = (await getCollection("workshops"))
 
   <!-- Access teaser -->
   <section class="mx-auto max-w-5xl px-6 pb-20">
-    <div class="rounded-3xl bg-bark px-8 py-12 text-center text-cream">
+    <div class="bg-bark px-8 py-12 text-center text-cream">
       <h2 class="font-display text-2xl">お店へのご案内</h2>
       <p class="mt-4 text-sm leading-relaxed text-cream/80">
         {SITE.address}　{SITE.nearestStation}
       </p>
-      <a href={url("/access/")} class="mt-6 inline-block rounded-full border border-cream/40 px-6 py-3 text-sm hover:bg-cream/10">
+      <a href={url("/access/")} class="mt-6 inline-block border border-cream/40 px-6 py-3 text-sm transition-colors hover:bg-cream hover:text-bark">
         アクセス詳細を見る
       </a>
     </div>

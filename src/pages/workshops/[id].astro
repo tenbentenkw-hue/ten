@@ -22,14 +22,14 @@ const { Content } = await render(workshop);
     <a href={url("/workshops/")} class="text-xs text-roast-dark hover:underline">← ワークショップ一覧へ</a>
 
     <div class="mt-4 flex items-center gap-2">
-      <span class="rounded-full bg-bark/10 px-3 py-1 text-xs font-bold text-bark">{category}</span>
+      <span class="bg-bark/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-bark">{category}</span>
       {tag && <span class="text-xs text-bark-light">{tag}</span>}
     </div>
 
     <h1 class="mt-4 font-display text-3xl text-bark">{title}</h1>
     <p class="mt-4 text-sm leading-relaxed text-bark-light">{summary}</p>
 
-    <dl class="mt-8 grid gap-4 rounded-2xl border border-bark/10 bg-white/60 p-6 text-sm sm:grid-cols-3">
+    <dl class="mt-8 grid gap-4 border border-bark/15 bg-cream p-6 text-sm sm:grid-cols-3">
       <div>
         <dt class="text-xs font-bold text-bark-light">所要時間</dt>
         <dd class="mt-1 text-bark">{duration}</dd>
@@ -48,14 +48,14 @@ const { Content } = await render(workshop);
       <Content />
     </div>
 
-    <div class="mt-12 rounded-2xl bg-bark px-8 py-8 text-center text-cream">
+    <div class="mt-12 border-l-2 border-roast bg-bark px-8 py-8 text-center text-cream">
       <p class="font-display text-lg">このワークショップに申し込む</p>
       <p class="mt-2 text-xs text-cream/70">
         ※ 予約は外部予約サービスに接続予定です（現在は仮リンクです）
       </p>
       <a
         href={SITE.bookingUrl}
-        class="mt-4 inline-block rounded-full bg-cream px-6 py-3 text-sm font-bold text-bark hover:bg-cream-dark"
+        class="mt-4 inline-block border border-cream bg-cream px-6 py-3 text-sm font-bold text-bark transition-colors hover:bg-bark hover:text-cream"
       >
         予約へ進む
       </a>
