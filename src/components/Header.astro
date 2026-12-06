@@ -1,12 +1,13 @@
 ---
 import { SITE } from "../site.config";
+import { url } from "../utils/url";
 
 const navItems = [
-  { href: "/about/", label: "お店について" },
-  { href: "/coffee/", label: "コーヒー豆" },
-  { href: "/workshops/", label: "ワークショップ" },
-  { href: "/access/", label: "アクセス" },
-  { href: "/contact/", label: "お問い合わせ" },
+  { href: url("/about/"), label: "お店について" },
+  { href: url("/coffee/"), label: "コーヒー豆" },
+  { href: url("/workshops/"), label: "ワークショップ" },
+  { href: url("/access/"), label: "アクセス" },
+  { href: url("/contact/"), label: "お問い合わせ" },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -14,17 +15,14 @@ const currentPath = Astro.url.pathname;
 
 <header class="sticky top-0 z-50 border-b border-bark/10 bg-cream/90 backdrop-blur">
   <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-    <a href="/" class="font-display text-lg tracking-wide text-bark">
+    <a href={url("/")} class="font-display text-lg tracking-wide text-bark">
       {SITE.name}
     </a>
 
     <nav class="hidden gap-6 md:flex">
       {
         navItems.map((item) => {
-          const isActive =
-            item.href === "/"
-              ? currentPath === "/"
-              : currentPath.startsWith(item.href);
+          const isActive = currentPath.startsWith(item.href);
           return (
             <a
               href={item.href}
@@ -41,7 +39,7 @@ const currentPath = Astro.url.pathname;
     </nav>
 
     <a
-      href="/workshops/"
+      href={url("/workshops/")}
       class="hidden rounded-full bg-bark px-4 py-2 text-xs font-bold text-cream transition-colors hover:bg-roast-dark md:inline-block"
     >
       ワークショップ予約

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { url } from "../utils/url";
 
 interface Props {
   workshop: CollectionEntry<"workshops">;
@@ -16,7 +17,7 @@ const categoryColor: Record<string, string> = {
 ---
 
 <a
-  href={`/workshops/${workshop.id}/`}
+  href={url(`/workshops/${workshop.id}/`)}
   class="group block rounded-2xl border border-bark/10 bg-white/60 p-6 transition-shadow hover:shadow-lg"
 >
   <div class="flex items-center gap-2">

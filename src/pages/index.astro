@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import WorkshopCard from "../components/WorkshopCard.astro";
 import { SITE } from "../site.config";
+import { url } from "../utils/url";
 import { getCollection } from "astro:content";
 
 const featuredWorkshops = (await getCollection("workshops"))
@@ -20,10 +21,10 @@ const featuredWorkshops = (await getCollection("workshops"))
       {SITE.tagline}。パン教室、コーヒー教室、クラフト教室など、手を動かして何かをつくる時間を小さなお店でご用意しています。
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href="/workshops/" class="rounded-full bg-bark px-6 py-3 text-sm font-bold text-cream hover:bg-roast-dark">
+      <a href={url("/workshops/")} class="rounded-full bg-bark px-6 py-3 text-sm font-bold text-cream hover:bg-roast-dark">
         ワークショップを見る
       </a>
-      <a href="/coffee/" class="rounded-full border border-bark px-6 py-3 text-sm font-bold text-bark hover:bg-cream-dark">
+      <a href={url("/coffee/")} class="rounded-full border border-bark px-6 py-3 text-sm font-bold text-bark hover:bg-cream-dark">
         コーヒー豆を見る
       </a>
     </div>
@@ -57,7 +58,7 @@ const featuredWorkshops = (await getCollection("workshops"))
   <section class="mx-auto max-w-5xl px-6 py-16">
     <div class="flex items-end justify-between">
       <h2 class="font-display text-2xl text-bark">人気のワークショップ</h2>
-      <a href="/workshops/" class="text-sm text-roast-dark hover:underline">すべて見る →</a>
+      <a href={url("/workshops/")} class="text-sm text-roast-dark hover:underline">すべて見る →</a>
     </div>
     <div class="mt-8 grid gap-6 md:grid-cols-2">
       {featuredWorkshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
@@ -71,7 +72,7 @@ const featuredWorkshops = (await getCollection("workshops"))
       <p class="mt-4 text-sm leading-relaxed text-cream/80">
         {SITE.address}　{SITE.nearestStation}
       </p>
-      <a href="/access/" class="mt-6 inline-block rounded-full border border-cream/40 px-6 py-3 text-sm hover:bg-cream/10">
+      <a href={url("/access/")} class="mt-6 inline-block rounded-full border border-cream/40 px-6 py-3 text-sm hover:bg-cream/10">
         アクセス詳細を見る
       </a>
     </div>
