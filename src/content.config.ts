@@ -5,7 +5,7 @@ const workshops = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/workshops' }),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['パン教室', 'コーヒー教室', 'クラフト教室']),
+    category: z.enum(['パン教室', 'コーヒー教室', 'お茶教室', 'クラフト教室']),
     tag: z.string().optional(),
     duration: z.string(),
     price: z.string(),

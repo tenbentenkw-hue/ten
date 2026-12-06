@@ -15,10 +15,10 @@ const featuredWorkshops = (await getCollection("workshops"))
   <section class="mx-auto max-w-5xl px-6 pb-16 pt-20 text-center">
     <p class="text-sm tracking-[0.3em] text-roast-dark">{SITE.nameEn}</p>
     <h1 class="mt-4 font-display text-3xl leading-relaxed text-bark md:text-5xl">
-      自家焙煎コーヒーと、<br class="md:hidden" />暮らしを手でつくる時間。
+      {SITE.tagline}で、<br class="md:hidden" />焙煎を待つ、余白の時間を。
     </h1>
     <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-bark-light md:text-base">
-      {SITE.tagline}。パン教室、コーヒー教室、クラフト教室など、手を動かして何かをつくる時間を小さなお店でご用意しています。
+      代々受け継がれてきた家を舞台に、焙煎コーヒーやお茶、パン教室などのワークショップを通して、いろんな人がゆるやかに行き交う場所をつくっています。
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
       <a href={url("/workshops/")} class="rounded-full bg-bark px-6 py-3 text-sm font-bold text-cream hover:bg-roast-dark">
@@ -34,21 +34,21 @@ const featuredWorkshops = (await getCollection("workshops"))
   <section class="bg-cream-dark py-16">
     <div class="mx-auto grid max-w-5xl gap-8 px-6 md:grid-cols-3">
       <div class="rounded-2xl bg-white/60 p-6">
-        <p class="font-display text-lg text-roast-dark">01 / 焙煎</p>
+        <p class="font-display text-lg text-roast-dark">01 / 家</p>
         <p class="mt-2 text-sm leading-relaxed text-bark-light">
-          店内の焙煎機で少量ずつ豆を煎り、香りと鮮度を大切にしたコーヒーをご用意しています。
+          代々受け継がれてきたこの家で、焙煎やお茶、ものづくりという営みを、時代に合わせて形を変えながら続けています。
         </p>
       </div>
       <div class="rounded-2xl bg-white/60 p-6">
-        <p class="font-display text-lg text-roast-dark">02 / 教室</p>
+        <p class="font-display text-lg text-roast-dark">02 / 入り口</p>
         <p class="mt-2 text-sm leading-relaxed text-bark-light">
-          パン作りや焙煎、ハンドドリップなど、少人数制でじっくり学べるワークショップを開催しています。
+          コーヒーやお茶、ワークショップは、人が集まるための入り口。それ自体が目的というより、顔を合わせるきっかけでありたいと考えています。
         </p>
       </div>
       <div class="rounded-2xl bg-white/60 p-6">
-        <p class="font-display text-lg text-roast-dark">03 / 時間</p>
+        <p class="font-display text-lg text-roast-dark">03 / 余白</p>
         <p class="mt-2 text-sm leading-relaxed text-bark-light">
-          手を動かし、香りを感じ、味わう。日常の中にゆっくりとした時間をつくる場所でありたいと考えています。
+          焙煎を待つ20〜30分。急がず構えず過ごすその時間の中に、ふとした会話や発見が生まれたらと思っています。
         </p>
       </div>
     </div>
