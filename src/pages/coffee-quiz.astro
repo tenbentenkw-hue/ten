@@ -1,0 +1,214 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FlavorMap from "../components/FlavorMap.astro";
+import BeanIcon from "../components/BeanIcon.astro";
+import { quizQuestions } from "../data/quiz";
+import { beans } from "../data/beans";
+
+const quizJson = JSON.stringify(quizQuestions);
+const beansJson = JSON.stringify(
+  beans.map((b) => ({
+    name: b.name,
+    roast: b.roast,
+    price: b.price,
+    note: b.note,
+    strength: b.strength,
+    tasteAxis: b.tasteAxis,
+  }))
+);
+---
+
+<Layout
+  title="コーヒータイプ診断"
+  description="いくつかの質問に答えるだけで、今の気分やシチュエーションに合うコーヒーをご提案します。"
+>
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <p class="text-sm tracking-[0.3em] text-roast-dark">COFFEE QUIZ</p>
+    <h1 class="mt-4 font-display text-3xl text-bark">コーヒータイプ診断</h1>
+    <p class="mt-4 text-sm leading-relaxed text-bark-light">
+      全{quizQuestions.length}問。今の気分やシチュエーションに答えるだけで、おすすめの一杯をご提案します。
+    </p>
+
+    <div class="mt-8 h-1.5 w-full overflow-hidden rounded-full bg-cream-dark">
+      <div id="quiz-progress-bar" class="h-full w-0 rounded-full bg-roast-dark transition-all duration-300"></div>
+    </div>
+
+    <div id="quiz-questions" class="mt-10 min-h-[220px]"></div>
+
+    <div id="quiz-result" class="mt-10 hidden">
+      <div class="rounded-2xl border border-bark/10 bg-white/70 p-6">
+        <p class="text-xs font-bold text-bark-light">あなたへのおすすめは</p>
+        <div class="mt-4 flex items-start gap-4">
+          <BeanIcon id="quiz-result-icon" class="h-16 w-16 flex-shrink-0 text-bark" />
+          <div>
+            <span id="quiz-result-roast" class="rounded-full bg-bark/10 px-3 py-1 text-xs font-bold text-bark">
+              &nbsp;
+            </span>
+            <p id="quiz-result-name" class="mt-2 font-display text-xl text-bark"></p>
+            <p id="quiz-result-price" class="mt-1 text-sm font-bold text-roast-dark"></p>
+            <p id="quiz-result-note" class="mt-2 text-sm leading-relaxed text-bark-light"></p>
+          </div>
+        </div>
+        <button
+          id="quiz-restart"
+          type="button"
+          class="mt-6 rounded-full border border-bark px-5 py-2 text-xs font-bold text-bark hover:bg-cream-dark"
+        >
+          もう一度診断する
+        </button>
+      </div>
+
+      <h2 class="mt-12 font-display text-xl text-bark">フレーバーマップで見るあなたの好み</h2>
+      <p class="mt-2 text-xs text-bark-light">◆のマークが、診断結果から推定したあなたの好みの位置です。</p>
+      <div class="mt-6">
+        <FlavorMap />
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="quiz-data" set:html={quizJson} />
+  <script type="application/json" id="quiz-beans-data" set:html={beansJson} />
+
+  <script>
+    interface QuizOption {
+      label: string;
+      strength: number;
+      tasteAxis: number;
+    }
+    interface QuizQuestion {
+      question: string;
+      options: QuizOption[];
+    }
+    interface BeanData {
+      name: string;
+      roast: "浅煎り" | "中煎り" | "深煎り";
+      price: string;
+      note: string;
+      strength: number;
+      tasteAxis: number;
+    }
+
+    const quizDataEl = document.getElementById("quiz-data");
+    const beansDataEl = document.getElementById("quiz-beans-data");
+    const quizData: QuizQuestion[] = quizDataEl ? JSON.parse(quizDataEl.textContent || "[]") : [];
+    const beansData: BeanData[] = beansDataEl ? JSON.parse(beansDataEl.textContent || "[]") : [];
+
+    const roastBadgeClass: Record<string, string> = {
+      浅煎り: "bg-leaf text-white",
+      中煎り: "bg-roast text-white",
+      深煎り: "bg-bark text-cream",
+    };
+    const roastIconClass: Record<string, string> = {
+      浅煎り: "text-leaf-dark",
+      中煎り: "text-roast-dark",
+      深煎り: "text-bark",
+    };
+
+    const questionsEl = document.getElementById("quiz-questions");
+    const progressBar = document.getElementById("quiz-progress-bar");
+    const resultEl = document.getElementById("quiz-result");
+
+    let currentIndex = 0;
+    const answers: { strength: number; tasteAxis: number }[] = [];
+
+    function renderQuestion() {
+      if (!questionsEl || !progressBar) return;
+      const q = quizData[currentIndex];
+
+      questionsEl.innerHTML = `
+        <p class="text-xs font-bold text-bark-light">質問 ${currentIndex + 1} / ${quizData.length}</p>
+        <h2 class="mt-2 font-display text-xl text-bark">${q.question}</h2>
+        <div class="mt-6 grid gap-3">
+          ${q.options
+            .map(
+              (opt, i) => `
+            <button
+              type="button"
+              data-option-index="${i}"
+              class="rounded-xl border border-bark/15 bg-white/60 px-5 py-4 text-left text-sm text-bark transition-colors hover:border-roast hover:bg-cream-dark"
+            >
+              ${opt.label}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+
+      progressBar.style.width = `${(currentIndex / quizData.length) * 100}%`;
+
+      questionsEl.querySelectorAll<HTMLButtonElement>("[data-option-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const optIndex = Number(btn.dataset.optionIndex);
+          const opt = q.options[optIndex];
+          answers.push({ strength: opt.strength, tasteAxis: opt.tasteAxis });
+          currentIndex += 1;
+          if (currentIndex < quizData.length) {
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        });
+      });
+    }
+
+    function showResult() {
+      if (!questionsEl || !progressBar || !resultEl) return;
+      progressBar.style.width = "100%";
+      questionsEl.classList.add("hidden");
+
+      const avgStrength = answers.reduce((sum, a) => sum + a.strength, 0) / answers.length;
+      const avgTasteAxis = answers.reduce((sum, a) => sum + a.tasteAxis, 0) / answers.length;
+
+      let nearestIndex = 0;
+      let nearestDist = Infinity;
+      beansData.forEach((bean, i) => {
+        const dist = Math.hypot(bean.strength - avgStrength, bean.tasteAxis - avgTasteAxis);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearestIndex = i;
+        }
+      });
+      const bean = beansData[nearestIndex];
+
+      const nameEl = document.getElementById("quiz-result-name");
+      const priceEl = document.getElementById("quiz-result-price");
+      const noteEl = document.getElementById("quiz-result-note");
+      const roastEl = document.getElementById("quiz-result-roast");
+      const iconEl = document.getElementById("quiz-result-icon");
+
+      if (nameEl) nameEl.textContent = bean.name;
+      if (priceEl) priceEl.textContent = bean.price;
+      if (noteEl) noteEl.textContent = bean.note;
+      if (roastEl) {
+        roastEl.textContent = bean.roast;
+        roastEl.className = `rounded-full px-3 py-1 text-xs font-bold ${roastBadgeClass[bean.roast]}`;
+      }
+      if (iconEl) {
+        iconEl.setAttribute("class", `h-16 w-16 flex-shrink-0 ${roastIconClass[bean.roast]}`);
+      }
+
+      resultEl.classList.remove("hidden");
+
+      const place = (window as typeof window & { placeFlavorMapUserMark?: (s: number, t: number) => void })
+        .placeFlavorMapUserMark;
+      if (typeof place === "function") {
+        place(avgStrength, avgTasteAxis);
+      }
+
+      document.querySelector<HTMLButtonElement>(`[data-bean-dot="${nearestIndex}"]`)?.click();
+
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("quiz-restart")?.addEventListener("click", () => {
+      currentIndex = 0;
+      answers.length = 0;
+      resultEl?.classList.add("hidden");
+      questionsEl?.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</Layout>

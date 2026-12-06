@@ -1,7 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import FlavorMap from "../components/FlavorMap.astro";
-import { beans, roastColor } from "../data/beans";
+import BeanIcon from "../components/BeanIcon.astro";
+import { beans, roastColor, roastIconColor } from "../data/beans";
+import { url } from "../utils/url";
 ---
 
 <Layout title="コーヒー豆">
@@ -12,8 +14,20 @@ import { beans, roastColor } from "../data/beans";
       店内の焙煎機で少量ずつ煎り上げた豆を量り売りしています。焙煎度合いによる味の違いは下のフレーバーマップをご参考に、店頭でもお好みに合わせてご案内しています。
     </p>
 
+    <div class="mt-8 flex flex-wrap items-center gap-4 rounded-2xl bg-cream-dark px-6 py-5">
+      <p class="text-sm text-bark-light">どの豆が合うか迷ったら、カンタンな質問に答えるだけの診断もどうぞ。</p>
+      <a
+        href={url("/coffee-quiz/")}
+        class="rounded-full bg-bark px-5 py-2 text-xs font-bold text-cream hover:bg-roast-dark"
+      >
+        コーヒータイプ診断をしてみる →
+      </a>
+    </div>
+
     <h2 class="mt-16 font-display text-xl text-bark">フレーバーマップ</h2>
-    <p class="mt-2 text-xs text-bark-light">点にカーソルを合わせる（スマートフォンではタップ）と豆の名前が表示されます。</p>
+    <p class="mt-2 text-xs text-bark-light">
+      点をクリック（スマートフォンではタップ）すると、豆の詳細がパネルに表示されます。
+    </p>
     <div class="mt-6">
       <FlavorMap />
     </div>
@@ -22,21 +36,24 @@ import { beans, roastColor } from "../data/beans";
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {
         beans.map((bean) => (
-          <div class="rounded-2xl border border-bark/10 bg-white/60 p-5">
-            <div class="flex items-center justify-between">
-              <span class={`rounded-full px-3 py-1 text-xs font-bold ${roastColor[bean.roast]}`}>
-                {bean.roast}
-              </span>
-              <span class="text-sm font-bold text-bark">{bean.price}</span>
+          <div class="flex gap-4 rounded-2xl border border-bark/10 bg-white/60 p-5">
+            <BeanIcon class={`h-12 w-12 flex-shrink-0 ${roastIconColor[bean.roast]}`} />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class={`rounded-full px-3 py-1 text-xs font-bold ${roastColor[bean.roast]}`}>
+                  {bean.roast}
+                </span>
+                <span class="whitespace-nowrap text-sm font-bold text-bark">{bean.price}</span>
+              </div>
+              <p class="mt-3 font-display text-base text-bark">{bean.name}</p>
+              <p class="mt-1 text-xs leading-relaxed text-bark-light">{bean.note}</p>
             </div>
-            <p class="mt-3 font-display text-base text-bark">{bean.name}</p>
-            <p class="mt-1 text-xs leading-relaxed text-bark-light">{bean.note}</p>
           </div>
         ))
       }
     </div>
     <p class="mt-6 text-xs text-bark-light">
-      ※ 価格・ラインナップは仮のものです。実際の商品情報が決まり次第更新します。
+      ※ 価格・ラインナップ・豆のアイコンはいずれも仮のものです。実際の商品情報・写真が決まり次第更新します。
     </p>
   </section>
 </Layout>

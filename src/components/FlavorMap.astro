@@ -1,36 +1,166 @@
 ---
 import { beans, roastColor } from "../data/beans";
+import { url } from "../utils/url";
+import BeanIcon from "./BeanIcon.astro";
+
+const beansJson = JSON.stringify(
+  beans.map((b) => ({
+    name: b.name,
+    roast: b.roast,
+    price: b.price,
+    note: b.note,
+    strength: b.strength,
+    tasteAxis: b.tasteAxis,
+  }))
+);
 ---
 
-<div class="relative mx-auto aspect-square w-full max-w-xl rounded-3xl border border-bark/15 bg-white/50 p-8">
-  <!-- 軸ラベル -->
-  <span class="absolute left-1/2 top-2 -translate-x-1/2 text-xs font-bold text-bark-light">苦味</span>
-  <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-bark-light">酸味</span>
-  <span class="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-bold text-bark-light">マイルド</span>
-  <span class="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-xs font-bold text-bark-light">コク</span>
+<div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
+  <div class="relative mx-auto aspect-square w-full max-w-xl rounded-3xl border border-bark/15 bg-white/50 p-8">
+    <!-- 軸ラベル -->
+    <span class="absolute left-1/2 top-2 -translate-x-1/2 text-xs font-bold text-bark-light">苦味</span>
+    <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-bark-light">酸味</span>
+    <span class="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-bold text-bark-light">マイルド</span>
+    <span class="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-xs font-bold text-bark-light">コク</span>
 
-  <!-- 軸線 -->
-  <div class="pointer-events-none absolute inset-8 border-l border-t-0 border-bark/15"></div>
-  <div class="pointer-events-none absolute left-8 right-8 top-1/2 border-t border-bark/15"></div>
-  <div class="pointer-events-none absolute bottom-8 top-8 left-1/2 border-l border-bark/15"></div>
+    <!-- 軸線 -->
+    <div class="pointer-events-none absolute inset-8 border-l border-t-0 border-bark/15"></div>
+    <div class="pointer-events-none absolute left-8 right-8 top-1/2 border-t border-bark/15"></div>
+    <div class="pointer-events-none absolute bottom-8 top-8 left-1/2 border-l border-bark/15"></div>
 
-  <!-- プロット -->
-  <div class="absolute inset-8">
-    {
-      beans.map((bean) => (
-        <div
-          class="group absolute -translate-x-1/2 -translate-y-1/2"
-          style={{ left: `${bean.strength}%`, top: `${100 - bean.tasteAxis}%` }}
-        >
-          <span
-            class={`block h-3 w-3 rounded-full ring-2 ring-white ${roastColor[bean.roast]}`}
-            aria-hidden="true"
-          />
-          <span class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 w-max max-w-[9rem] -translate-x-1/2 rounded-lg bg-bark px-2 py-1 text-center text-[10px] text-cream opacity-0 shadow transition-opacity group-hover:opacity-100">
-            {bean.name}
-          </span>
-        </div>
-      ))
-    }
+    <!-- プロット -->
+    <div class="absolute inset-8" id="flavor-map-plot">
+      {
+        beans.map((bean, index) => (
+          <button
+            type="button"
+            data-bean-dot={index}
+            aria-label={`${bean.name}の詳細を見る`}
+            class="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 transition-transform hover:scale-125 focus:outline-none focus-visible:ring-2 focus-visible:ring-roast-dark"
+            style={{ left: `${bean.strength}%`, top: `${100 - bean.tasteAxis}%` }}
+          >
+            <span
+              class={`block h-3 w-3 rounded-full ring-2 ring-white ${roastColor[bean.roast]}`}
+              aria-hidden="true"
+            />
+            <span class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 w-max max-w-[9rem] -translate-x-1/2 rounded-lg bg-bark px-2 py-1 text-center text-[10px] text-cream opacity-0 shadow transition-opacity group-hover:opacity-100">
+              {bean.name}
+            </span>
+          </button>
+        ))
+      }
+
+      <!-- 診断結果などから設定されるユーザーの好みの位置（既定では非表示） -->
+      <div
+        id="flavor-map-user-mark"
+        class="pointer-events-none absolute hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+      >
+        <span class="block h-4 w-4 rotate-45 rounded-sm bg-cream ring-2 ring-roast-dark"></span>
+        <span class="mt-1 whitespace-nowrap rounded-full bg-roast-dark px-2 py-0.5 text-[10px] font-bold text-cream">
+          あなたの好み
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 詳細パネル -->
+  <div class="rounded-2xl border border-bark/10 bg-white/70 p-5">
+    <p id="flavor-map-detail-placeholder" class="text-sm leading-relaxed text-bark-light">
+      点をクリックすると、豆の詳細がここに表示されます。
+    </p>
+    <div id="flavor-map-detail-content" class="hidden flex-col items-start gap-3">
+      <BeanIcon id="flavor-map-detail-icon" class="h-16 w-16 text-bark" />
+      <span
+        id="flavor-map-detail-roast"
+        class="rounded-full bg-bark/10 px-3 py-1 text-xs font-bold text-bark"
+      >
+        &nbsp;
+      </span>
+      <p id="flavor-map-detail-name" class="font-display text-lg text-bark"></p>
+      <p id="flavor-map-detail-price" class="text-sm font-bold text-roast-dark"></p>
+      <p id="flavor-map-detail-note" class="text-xs leading-relaxed text-bark-light"></p>
+      <a
+        href={url("/coffee/")}
+        class="mt-1 text-xs font-bold text-roast-dark hover:underline"
+      >
+        ラインナップで見る →
+      </a>
+    </div>
   </div>
 </div>
+
+<script type="application/json" id="flavor-map-beans-data" set:html={beansJson} />
+
+<script>
+  interface BeanData {
+    name: string;
+    roast: "浅煎り" | "中煎り" | "深煎り";
+    price: string;
+    note: string;
+    strength: number;
+    tasteAxis: number;
+  }
+
+  const dataEl = document.getElementById("flavor-map-beans-data");
+  const beansData: BeanData[] = dataEl ? JSON.parse(dataEl.textContent || "[]") : [];
+
+  const roastBadgeClass: Record<string, string> = {
+    浅煎り: "bg-leaf text-white",
+    中煎り: "bg-roast text-white",
+    深煎り: "bg-bark text-cream",
+  };
+  const roastIconClass: Record<string, string> = {
+    浅煎り: "text-leaf-dark",
+    中煎り: "text-roast-dark",
+    深煎り: "text-bark",
+  };
+
+  const placeholder = document.getElementById("flavor-map-detail-placeholder");
+  const content = document.getElementById("flavor-map-detail-content");
+  const nameEl = document.getElementById("flavor-map-detail-name");
+  const roastEl = document.getElementById("flavor-map-detail-roast");
+  const priceEl = document.getElementById("flavor-map-detail-price");
+  const noteEl = document.getElementById("flavor-map-detail-note");
+  const iconEl = document.getElementById("flavor-map-detail-icon");
+
+  document.querySelectorAll<HTMLButtonElement>("[data-bean-dot]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const index = Number(btn.dataset.beanDot);
+      const bean = beansData[index];
+      if (!bean || !content || !placeholder) return;
+
+      document
+        .querySelectorAll("[data-bean-dot] > span:first-child")
+        .forEach((dot) => dot.classList.remove("ring-4", "ring-roast-dark"));
+      btn.querySelector("span:first-child")?.classList.add("ring-4", "ring-roast-dark");
+
+      if (nameEl) nameEl.textContent = bean.name;
+      if (priceEl) priceEl.textContent = bean.price;
+      if (noteEl) noteEl.textContent = bean.note;
+      if (roastEl) {
+        roastEl.textContent = bean.roast;
+        roastEl.className = `rounded-full px-3 py-1 text-xs font-bold ${roastBadgeClass[bean.roast]}`;
+      }
+      if (iconEl) {
+        iconEl.setAttribute("class", `h-16 w-16 ${roastIconClass[bean.roast]}`);
+      }
+
+      placeholder.classList.add("hidden");
+      content.classList.remove("hidden");
+      content.classList.add("flex");
+    });
+  });
+
+  // コーヒー診断の結果などから呼び出され、マップ上にユーザーの好みの位置を表示する
+  function placeFlavorMapUserMark(strength: number, tasteAxis: number) {
+    const el = document.getElementById("flavor-map-user-mark");
+    if (!el) return;
+    el.style.left = `${strength}%`;
+    el.style.top = `${100 - tasteAxis}%`;
+    el.classList.remove("hidden");
+    el.classList.add("flex");
+  }
+
+  (window as typeof window & { placeFlavorMapUserMark?: typeof placeFlavorMapUserMark }).placeFlavorMapUserMark =
+    placeFlavorMapUserMark;
+</script>
