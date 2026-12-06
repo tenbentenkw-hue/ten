@@ -1,13 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import WorkshopCard from "../components/WorkshopCard.astro";
+import FlavorMap from "../components/FlavorMap.astro";
+import RailingMotif from "../components/RailingMotif.astro";
+import BreathingPause from "../components/BreathingPause.astro";
 import { SITE } from "../site.config";
 import { url } from "../utils/url";
-import { getCollection } from "astro:content";
 
-const featuredWorkshops = (await getCollection("workshops"))
-  .filter((w) => w.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
+const entrances = [
+  { label: "パン教室", note: "こねる、発酵させる、焼く。手元に集中する時間。" },
+  { label: "コーヒー教室", note: "生豆から煎る、淹れる。香りと変化を見届ける時間。" },
+  { label: "お茶教室", note: "煎茶・抹茶を淹れ分ける。静かに味わう時間。" },
+  { label: "クラフト教室", note: "編む、染める。手を動かしながら話す時間。" },
+];
 ---
 
 <Layout title="トップページ">
@@ -21,47 +25,89 @@ const featuredWorkshops = (await getCollection("workshops"))
       代々受け継がれてきた家を舞台に、焙煎コーヒーやお茶、パン教室などのワークショップを通して、いろんな人がゆるやかに行き交う場所をつくっています。
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href={url("/workshops/")} class="border border-bark bg-bark px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-cream hover:text-bark">
-        ワークショップを見る
+      <a href={url("/coffee-quiz/")} class="border border-bark bg-bark px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-cream hover:text-bark">
+        コーヒー診断を試す
       </a>
-      <a href={url("/coffee/")} class="border border-bark px-6 py-3 text-sm font-bold text-bark transition-colors hover:bg-bark hover:text-cream">
-        コーヒー豆を見る
+      <a href="#ie" class="border border-bark px-6 py-3 text-sm font-bold text-bark transition-colors hover:bg-bark hover:text-cream">
+        コンセプトを読む ↓
       </a>
     </div>
   </section>
 
-  <!-- Concept -->
-  <section class="bg-cream-dark py-16">
-    <div class="mx-auto grid max-w-5xl gap-px bg-bark/15 px-6 md:grid-cols-3">
-      <div class="border-t-2 border-roast-dark bg-cream p-6">
-        <p class="font-display text-lg text-roast-dark">01 / 家</p>
-        <p class="mt-2 text-sm leading-relaxed text-bark-light">
-          代々受け継がれてきたこの家で、焙煎やお茶、ものづくりという営みを、時代に合わせて形を変えながら続けています。
-        </p>
+  <!-- 家 -->
+  <section id="ie" class="bg-cream-dark py-20">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="text-sm tracking-[0.3em] text-roast-dark">01 / 家</p>
+      <h2 class="mt-3 font-display text-2xl text-bark">代々受け継がれてきた家</h2>
+      <p class="mt-6 text-sm leading-loose text-bark-light">
+        {SITE.name}は、大阪・弁天町にある家を舞台にしています。サードプレイスやカフェという言葉にあてはめるのではなく、この建物の歴史と、そこに関わる人それぞれの営み（焙煎、お茶、ものづくり）が、時代に合わせて形を変えながら続いていく拠点でありたいと考えています。
+      </p>
+
+      <div class="mt-14">
+        <RailingMotif />
       </div>
-      <div class="border-t-2 border-roast-dark bg-cream p-6">
-        <p class="font-display text-lg text-roast-dark">02 / 入り口</p>
-        <p class="mt-2 text-sm leading-relaxed text-bark-light">
-          コーヒーやお茶、ワークショップは、人が集まるための入り口。それ自体が目的というより、顔を合わせるきっかけでありたいと考えています。
-        </p>
+      <p class="mx-auto mt-6 max-w-md text-center text-xs leading-relaxed text-bark-light">
+        2階の吹き抜けにある欄干は、上部のガラスで「空」を、下部の網干（あじろ）の意匠で「海」を表しています。西に広がる大阪湾という土地の記憶と、煎茶道に通じる意匠を重ね合わせた、この家らしい境界です。
+      </p>
+    </div>
+  </section>
+
+  <!-- 入り口 -->
+  <section class="py-20">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="text-sm tracking-[0.3em] text-roast-dark">02 / 入り口</p>
+      <h2 class="mt-3 font-display text-2xl text-bark">人が集まるための入り口</h2>
+      <p class="mt-6 text-sm leading-loose text-bark-light">
+        コーヒーやお茶、ワークショップは、それ自体が目的というより、人が集まるための「入り口」。古くからある禅語に、訪ねてきた人には誰であっても分け隔てなく「お茶でも飲んでいきなさい」とすすめる、というものがあります。そんな姿勢で、いろいろな入り口を用意しておきたいと考えています。
+      </p>
+
+      <div class="mt-10 grid gap-px bg-bark/15 sm:grid-cols-2">
+        {
+          entrances.map((e) => (
+            <div class="bg-cream p-6">
+              <p class="font-display text-lg text-bark">{e.label}</p>
+              <p class="mt-2 text-sm leading-relaxed text-bark-light">{e.note}</p>
+            </div>
+          ))
+        }
       </div>
-      <div class="border-t-2 border-roast-dark bg-cream p-6">
-        <p class="font-display text-lg text-roast-dark">03 / 余白</p>
-        <p class="mt-2 text-sm leading-relaxed text-bark-light">
-          焙煎を待つ20〜30分。急がず構えず過ごすその時間の中に、ふとした会話や発見が生まれたらと思っています。
-        </p>
+      <p class="mt-6 text-xs text-bark-light">
+        開催日・内容はまだ検討中です。決まり次第、Instagramでお知らせします。
+      </p>
+    </div>
+  </section>
+
+  <!-- 余白 -->
+  <section class="bg-cream-dark py-20">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="text-sm tracking-[0.3em] text-roast-dark">03 / 余白</p>
+      <h2 class="mt-3 font-display text-2xl text-bark">焙煎を待つ、余白の時間</h2>
+      <p class="mt-6 text-sm leading-loose text-bark-light">
+        焙煎を待つ20〜30分というような、急がず構えずに過ごせる時間の中で、ふとした会話や発見が生まれたらと思っています。試しに、少しだけその感覚を味わってみてください。
+      </p>
+
+      <div class="mt-12">
+        <BreathingPause />
       </div>
     </div>
   </section>
 
-  <!-- Featured workshops -->
-  <section class="mx-auto max-w-5xl px-6 py-16">
-    <div class="flex items-end justify-between">
-      <h2 class="font-display text-2xl text-bark">人気のワークショップ</h2>
-      <a href={url("/workshops/")} class="text-sm text-roast-dark hover:underline">すべて見る →</a>
-    </div>
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      {featuredWorkshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
+  <!-- 味の好みを探る -->
+  <section class="py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <p class="text-sm tracking-[0.3em] text-roast-dark">FLAVOR MAP</p>
+      <h2 class="mt-3 font-display text-2xl text-bark">味の好みを探る</h2>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-bark-light">
+        焙煎度合いによる味の違いを、マップ上の点をクリックしながら探ってみてください。自分の好みがまだわからない方は、質問に答えるだけの診断もどうぞ。
+      </p>
+      <div class="mt-8">
+        <FlavorMap />
+      </div>
+      <div class="mt-6">
+        <a href={url("/coffee-quiz/")} class="border border-bark bg-bark px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-cream hover:text-bark">
+          コーヒー診断を試す →
+        </a>
+      </div>
     </div>
   </section>
 

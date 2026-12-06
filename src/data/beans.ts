@@ -1,10 +1,11 @@
-// 仮の商品データ。実際の豆のラインナップが決まり次第差し替える。
+// フレーバーマップで使う焙煎豆のサンプルデータ。
+// 実際のラインナップが決まるまでは、価格や商品名の確定情報としてではなく
+// 「焙煎度合いによる味の違い」を示す目印として扱う。
 export type Roast = "浅煎り" | "中煎り" | "深煎り";
 
 export interface Bean {
   name: string;
   roast: Roast;
-  price: string;
   note: string;
   /** 0=マイルド 100=コク（フレーバーマップ横軸） */
   strength: number;
@@ -16,7 +17,6 @@ export const beans: Bean[] = [
   {
     name: "ダークロースト ブレンド",
     roast: "深煎り",
-    price: "900円 / 100g",
     note: "どっしりとした苦味と厚みのあるコク。ミルクとの相性も◎。",
     strength: 82,
     tasteAxis: 85,
@@ -24,7 +24,6 @@ export const beans: Bean[] = [
   {
     name: "モカ スイートブレンド",
     roast: "深煎り",
-    price: "880円 / 100g",
     note: "深煎りながら焦がし砂糖のような甘い香ばしさが残る一杯。",
     strength: 68,
     tasteAxis: 68,
@@ -32,7 +31,6 @@ export const beans: Bean[] = [
   {
     name: "スタンダードブレンド",
     roast: "中煎り",
-    price: "820円 / 100g",
     note: "酸味と苦味のバランスがよい、毎日飲みたい定番の味わい。",
     strength: 50,
     tasteAxis: 50,
@@ -40,7 +38,6 @@ export const beans: Bean[] = [
   {
     name: "ブラジル サントス",
     roast: "中煎り",
-    price: "830円 / 100g",
     note: "ナッツのような香ばしさとまろやかな甘み。",
     strength: 55,
     tasteAxis: 42,
@@ -48,7 +45,6 @@ export const beans: Bean[] = [
   {
     name: "グアテマラ ウエウエテナンゴ",
     roast: "浅煎り",
-    price: "900円 / 100g",
     note: "やさしい酸味とすっきりとした後味。",
     strength: 28,
     tasteAxis: 22,
@@ -56,7 +52,6 @@ export const beans: Bean[] = [
   {
     name: "エチオピア ナチュラル",
     roast: "浅煎り",
-    price: "950円 / 100g",
     note: "ベリーのような華やかな酸味とフローラルな香り。",
     strength: 18,
     tasteAxis: 12,

@@ -20,6 +20,4 @@ export const SITE = {
   sns: {
     instagram: "https://www.instagram.com/",
   },
-  // ワークショップの予約は外部予約サービスへのリンクを想定（STORES予約・Coubicなど）
-  bookingUrl: "#",
 } as const;

@@ -1,13 +1,11 @@
 ---
 import { beans, roastColor } from "../data/beans";
-import { url } from "../utils/url";
 import BeanIcon from "./BeanIcon.astro";
 
 const beansJson = JSON.stringify(
   beans.map((b) => ({
     name: b.name,
     roast: b.roast,
-    price: b.price,
     note: b.note,
     strength: b.strength,
     tasteAxis: b.tasteAxis,
@@ -66,7 +64,7 @@ const beansJson = JSON.stringify(
   <!-- 詳細パネル -->
   <div class="border border-bark/15 bg-cream p-5">
     <p id="flavor-map-detail-placeholder" class="text-sm leading-relaxed text-bark-light">
-      点をクリックすると、豆の詳細がここに表示されます。
+      点をクリックすると、味の傾向がここに表示されます。
     </p>
     <div id="flavor-map-detail-content" class="hidden flex-col items-start gap-3">
       <BeanIcon id="flavor-map-detail-icon" class="h-16 w-16 text-bark" />
@@ -77,14 +75,7 @@ const beansJson = JSON.stringify(
         &nbsp;
       </span>
       <p id="flavor-map-detail-name" class="font-display text-lg text-bark"></p>
-      <p id="flavor-map-detail-price" class="text-sm font-bold text-roast-dark"></p>
       <p id="flavor-map-detail-note" class="text-xs leading-relaxed text-bark-light"></p>
-      <a
-        href={url("/coffee/")}
-        class="mt-1 text-xs font-bold text-roast-dark hover:underline"
-      >
-        ラインナップで見る →
-      </a>
     </div>
   </div>
 </div>
@@ -95,7 +86,6 @@ const beansJson = JSON.stringify(
   interface BeanData {
     name: string;
     roast: "浅煎り" | "中煎り" | "深煎り";
-    price: string;
     note: string;
     strength: number;
     tasteAxis: number;
@@ -119,7 +109,6 @@ const beansJson = JSON.stringify(
   const content = document.getElementById("flavor-map-detail-content");
   const nameEl = document.getElementById("flavor-map-detail-name");
   const roastEl = document.getElementById("flavor-map-detail-roast");
-  const priceEl = document.getElementById("flavor-map-detail-price");
   const noteEl = document.getElementById("flavor-map-detail-note");
   const iconEl = document.getElementById("flavor-map-detail-icon");
 
@@ -135,7 +124,6 @@ const beansJson = JSON.stringify(
       btn.querySelector("span:first-child")?.classList.add("ring-4", "ring-roast-dark");
 
       if (nameEl) nameEl.textContent = bean.name;
-      if (priceEl) priceEl.textContent = bean.price;
       if (noteEl) noteEl.textContent = bean.note;
       if (roastEl) {
         roastEl.textContent = bean.roast;

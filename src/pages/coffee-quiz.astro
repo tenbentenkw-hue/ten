@@ -10,7 +10,6 @@ const beansJson = JSON.stringify(
   beans.map((b) => ({
     name: b.name,
     roast: b.roast,
-    price: b.price,
     note: b.note,
     strength: b.strength,
     tasteAxis: b.tasteAxis,
@@ -26,7 +25,7 @@ const beansJson = JSON.stringify(
     <p class="text-sm tracking-[0.3em] text-roast-dark">COFFEE QUIZ</p>
     <h1 class="mt-4 font-display text-3xl text-bark">コーヒータイプ診断</h1>
     <p class="mt-4 text-sm leading-relaxed text-bark-light">
-      全{quizQuestions.length}問。今の気分やシチュエーションに答えるだけで、おすすめの一杯をご提案します。
+      全{quizQuestions.length}問。今の気分やシチュエーションに答えるだけで、あなたの味の好みの傾向を探ります。
     </p>
 
     <div class="mt-8 h-1 w-full overflow-hidden bg-cream-dark">
@@ -37,7 +36,7 @@ const beansJson = JSON.stringify(
 
     <div id="quiz-result" class="mt-10 hidden">
       <div class="border border-bark/15 bg-cream p-6">
-        <p class="text-xs font-bold text-bark-light">あなたへのおすすめは</p>
+        <p class="text-xs font-bold text-bark-light">あなたの好みに近いのは</p>
         <div class="mt-4 flex items-start gap-4">
           <BeanIcon id="quiz-result-icon" class="h-16 w-16 flex-shrink-0 text-bark" />
           <div>
@@ -45,7 +44,6 @@ const beansJson = JSON.stringify(
               &nbsp;
             </span>
             <p id="quiz-result-name" class="mt-2 font-display text-xl text-bark"></p>
-            <p id="quiz-result-price" class="mt-1 text-sm font-bold text-roast-dark"></p>
             <p id="quiz-result-note" class="mt-2 text-sm leading-relaxed text-bark-light"></p>
           </div>
         </div>
@@ -82,7 +80,6 @@ const beansJson = JSON.stringify(
     interface BeanData {
       name: string;
       roast: "浅煎り" | "中煎り" | "深煎り";
-      price: string;
       note: string;
       strength: number;
       tasteAxis: number;
@@ -172,13 +169,11 @@ const beansJson = JSON.stringify(
       const bean = beansData[nearestIndex];
 
       const nameEl = document.getElementById("quiz-result-name");
-      const priceEl = document.getElementById("quiz-result-price");
       const noteEl = document.getElementById("quiz-result-note");
       const roastEl = document.getElementById("quiz-result-roast");
       const iconEl = document.getElementById("quiz-result-icon");
 
       if (nameEl) nameEl.textContent = bean.name;
-      if (priceEl) priceEl.textContent = bean.price;
       if (noteEl) noteEl.textContent = bean.note;
       if (roastEl) {
         roastEl.textContent = bean.roast;

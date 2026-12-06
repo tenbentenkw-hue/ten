@@ -1,0 +1,78 @@
+---
+// 「焙煎を待つ20〜30分」を、ただの説明文ではなく
+// 実際に少し立ち止まってみる小さな体験として置き換える。
+---
+
+<div class="mx-auto flex max-w-md flex-col items-center text-center">
+  <div class="relative flex h-40 w-40 items-center justify-center">
+    <div
+      id="breathing-circle"
+      class="h-24 w-24 rounded-full border-2 border-roast-dark bg-roast/10 transition-transform duration-[4000ms] ease-in-out"
+    ></div>
+    <p id="breathing-label" class="absolute font-display text-base text-bark">はじめる</p>
+  </div>
+
+  <button
+    id="breathing-start"
+    type="button"
+    class="mt-6 border border-bark px-6 py-2 text-xs font-bold uppercase tracking-wider text-bark transition-colors hover:bg-bark hover:text-cream"
+  >
+    少し、立ち止まってみる
+  </button>
+
+  <p
+    id="breathing-reveal"
+    class="mt-6 max-w-sm font-display text-base leading-loose text-bark opacity-0 transition-opacity duration-1000"
+  >
+    呼吸に合わせて、少しだけ時間をゆるめてみる。——焙煎を待つ20〜30分も、そんな時間です。
+  </p>
+</div>
+
+<script>
+  const circle = document.getElementById("breathing-circle");
+  const label = document.getElementById("breathing-label");
+  const startBtn = document.getElementById("breathing-start");
+  const reveal = document.getElementById("breathing-reveal");
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let running = false;
+  let cycle = 0;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+  function clearPending() {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
+
+  function step() {
+    if (!circle || !label) return;
+
+    if (prefersReducedMotion) {
+      label.textContent = "……";
+    } else if (cycle % 2 === 0) {
+      circle.style.transform = "scale(1.35)";
+      label.textContent = "吸って";
+    } else {
+      circle.style.transform = "scale(1)";
+      label.textContent = "吐いて";
+    }
+
+    cycle += 1;
+
+    if (cycle >= 6) {
+      if (reveal) reveal.classList.remove("opacity-0");
+      if (label) label.textContent = "";
+      return;
+    }
+
+    timeoutId = setTimeout(step, 4000);
+  }
+
+  startBtn?.addEventListener("click", () => {
+    if (running) return;
+    running = true;
+    cycle = 0;
+    clearPending();
+    step();
+  });
+</script>

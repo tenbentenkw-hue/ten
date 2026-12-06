@@ -3,10 +3,8 @@ import { SITE } from "../site.config";
 import { url } from "../utils/url";
 
 const navItems = [
-  { href: url("/about/"), label: "お店について" },
-  { href: url("/coffee/"), label: "コーヒー豆" },
+  { href: url("/#ie"), label: "コンセプト" },
   { href: url("/coffee-quiz/"), label: "コーヒー診断" },
-  { href: url("/workshops/"), label: "ワークショップ" },
   { href: url("/access/"), label: "アクセス" },
   { href: url("/contact/"), label: "お問い合わせ" },
 ];
@@ -23,7 +21,7 @@ const currentPath = Astro.url.pathname;
     <nav class="hidden gap-6 md:flex">
       {
         navItems.map((item) => {
-          const isActive = currentPath.startsWith(item.href);
+          const isActive = currentPath.startsWith(item.href.split("#")[0]) && item.href.includes("#") === false;
           return (
             <a
               href={item.href}
@@ -40,10 +38,10 @@ const currentPath = Astro.url.pathname;
     </nav>
 
     <a
-      href={url("/workshops/")}
+      href={url("/coffee-quiz/")}
       class="hidden border border-bark bg-bark px-4 py-2 text-xs font-bold uppercase tracking-wider text-cream transition-colors hover:bg-cream hover:text-bark md:inline-block"
     >
-      ワークショップ予約
+      コーヒー診断
     </a>
 
     <details class="md:hidden">
