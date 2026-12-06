@@ -2,16 +2,16 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-serif-jp: "Zen Old Mincho", "Noto Serif JP", serif;
   --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, "Noto Sans JP", monospace;
 
   /* 紙のような白 / インクのような黒 + 差し色の赤茶・スレートブルー */
-  --color-cream: #fafaf8;
-  --color-cream-dark: #ededea;
+  --color-cream: #f5f5f2;
+  --color-cream-dark: #ececE8;
   --color-bark: #141414;
   --color-bark-light: #555555;
   --color-roast: #c2401f;
-  --color-roast-dark: #8f2c13;
+  --color-roast-dark: #b83a26;
   --color-leaf: #35506b;
   --color-leaf-dark: #22384c;
 }
@@ -27,5 +27,11 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-serif-jp);
+  font-family: var(--font-sans-jp);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }

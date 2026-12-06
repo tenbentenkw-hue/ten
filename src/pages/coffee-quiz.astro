@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import FlavorMap from "../components/FlavorMap.astro";
-import BeanIcon from "../components/BeanIcon.astro";
 import { quizQuestions } from "../data/quiz";
 import { beans } from "../data/beans";
 
@@ -22,7 +21,7 @@ const beansJson = JSON.stringify(
   description="いくつかの質問に答えるだけで、今の気分やシチュエーションに合うコーヒーをご提案します。"
 >
   <section class="mx-auto max-w-3xl px-6 py-20">
-    <p class="text-sm tracking-[0.3em] text-roast-dark">COFFEE QUIZ</p>
+    <p class="font-mono text-xs text-roast-dark">coffee quiz</p>
     <h1 class="mt-4 font-display text-3xl text-bark">コーヒータイプ診断</h1>
     <p class="mt-4 text-sm leading-relaxed text-bark-light">
       全{quizQuestions.length}問。今の気分やシチュエーションに答えるだけで、あなたの味の好みの傾向を探ります。
@@ -37,20 +36,15 @@ const beansJson = JSON.stringify(
     <div id="quiz-result" class="mt-10 hidden">
       <div class="border border-bark/15 bg-cream p-6">
         <p class="text-xs font-bold text-bark-light">あなたの好みに近いのは</p>
-        <div class="mt-4 flex items-start gap-4">
-          <BeanIcon id="quiz-result-icon" class="h-16 w-16 flex-shrink-0 text-bark" />
-          <div>
-            <span id="quiz-result-roast" class="bg-bark/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-bark">
-              &nbsp;
-            </span>
-            <p id="quiz-result-name" class="mt-2 font-display text-xl text-bark"></p>
-            <p id="quiz-result-note" class="mt-2 text-sm leading-relaxed text-bark-light"></p>
-          </div>
+        <div class="mt-4">
+          <span id="quiz-result-roast" class="font-mono text-xs text-bark">&nbsp;</span>
+          <p id="quiz-result-name" class="mt-2 font-display text-xl text-bark"></p>
+          <p id="quiz-result-note" class="mt-2 text-sm leading-relaxed text-bark-light"></p>
         </div>
         <button
           id="quiz-restart"
           type="button"
-          class="mt-6 border border-bark px-5 py-2 text-xs font-bold uppercase tracking-wider text-bark transition-colors hover:bg-bark hover:text-cream"
+          class="mt-6 border border-bark px-5 py-2 font-mono text-xs text-bark transition-colors hover:bg-bark hover:text-cream"
         >
           もう一度診断する
         </button>
@@ -90,12 +84,7 @@ const beansJson = JSON.stringify(
     const quizData: QuizQuestion[] = quizDataEl ? JSON.parse(quizDataEl.textContent || "[]") : [];
     const beansData: BeanData[] = beansDataEl ? JSON.parse(beansDataEl.textContent || "[]") : [];
 
-    const roastBadgeClass: Record<string, string> = {
-      浅煎り: "bg-leaf text-white",
-      中煎り: "bg-roast text-white",
-      深煎り: "bg-bark text-cream",
-    };
-    const roastIconClass: Record<string, string> = {
+    const roastTextClass: Record<string, string> = {
       浅煎り: "text-leaf-dark",
       中煎り: "text-roast-dark",
       深煎り: "text-bark",
@@ -113,7 +102,7 @@ const beansJson = JSON.stringify(
       const q = quizData[currentIndex];
 
       questionsEl.innerHTML = `
-        <p class="text-xs font-bold text-bark-light">質問 ${currentIndex + 1} / ${quizData.length}</p>
+        <p class="font-mono text-xs text-bark-light">質問 ${currentIndex + 1} / ${quizData.length}</p>
         <h2 class="mt-2 font-display text-xl text-bark">${q.question}</h2>
         <div class="mt-6 grid gap-3">
           ${q.options
@@ -171,16 +160,12 @@ const beansJson = JSON.stringify(
       const nameEl = document.getElementById("quiz-result-name");
       const noteEl = document.getElementById("quiz-result-note");
       const roastEl = document.getElementById("quiz-result-roast");
-      const iconEl = document.getElementById("quiz-result-icon");
 
       if (nameEl) nameEl.textContent = bean.name;
       if (noteEl) noteEl.textContent = bean.note;
       if (roastEl) {
         roastEl.textContent = bean.roast;
-        roastEl.className = `px-3 py-1 text-xs font-bold uppercase tracking-wider ${roastBadgeClass[bean.roast]}`;
-      }
-      if (iconEl) {
-        iconEl.setAttribute("class", `h-16 w-16 flex-shrink-0 ${roastIconClass[bean.roast]}`);
+        roastEl.className = `font-mono text-xs ${roastTextClass[bean.roast]}`;
       }
 
       resultEl.classList.remove("hidden");

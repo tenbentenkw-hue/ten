@@ -63,9 +63,3 @@ export const roastColor: Record<Roast, string> = {
   中煎り: "bg-roast text-white",
   深煎り: "bg-bark text-cream",
 };
-
-export const roastIconColor: Record<Roast, string> = {
-  浅煎り: "text-leaf-dark",
-  中煎り: "text-roast-dark",
-  深煎り: "text-bark",
-};

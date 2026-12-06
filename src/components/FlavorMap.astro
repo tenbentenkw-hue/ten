@@ -1,6 +1,5 @@
 ---
 import { beans, roastColor } from "../data/beans";
-import BeanIcon from "./BeanIcon.astro";
 
 const beansJson = JSON.stringify(
   beans.map((b) => ({
@@ -16,10 +15,10 @@ const beansJson = JSON.stringify(
 <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
   <div class="relative mx-auto aspect-square w-full max-w-xl border border-bark/15 bg-cream p-8">
     <!-- 軸ラベル -->
-    <span class="absolute left-1/2 top-2 -translate-x-1/2 text-xs font-bold text-bark-light">苦味</span>
-    <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-bark-light">酸味</span>
-    <span class="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-bold text-bark-light">マイルド</span>
-    <span class="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-xs font-bold text-bark-light">コク</span>
+    <span class="absolute left-1/2 top-2 -translate-x-1/2 font-mono text-xs text-bark-light">苦味</span>
+    <span class="absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-xs text-bark-light">酸味</span>
+    <span class="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 font-mono text-xs text-bark-light">マイルド</span>
+    <span class="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 font-mono text-xs text-bark-light">コク</span>
 
     <!-- 軸線 -->
     <div class="pointer-events-none absolute inset-8 border-l border-t-0 border-bark/15"></div>
@@ -41,7 +40,7 @@ const beansJson = JSON.stringify(
               class={`block h-3 w-3 rounded-full ring-2 ring-white ${roastColor[bean.roast]}`}
               aria-hidden="true"
             />
-            <span class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 w-max max-w-[9rem] -translate-x-1/2 bg-bark px-2 py-1 text-center text-[10px] text-cream opacity-0 shadow transition-opacity group-hover:opacity-100">
+            <span class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 w-max max-w-[9rem] -translate-x-1/2 bg-bark px-2 py-1 text-center font-mono text-[10px] text-cream opacity-0 shadow transition-opacity group-hover:opacity-100">
               {bean.name}
             </span>
           </button>
@@ -54,7 +53,7 @@ const beansJson = JSON.stringify(
         class="pointer-events-none absolute hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center"
       >
         <span class="block h-4 w-4 rotate-45 bg-cream ring-2 ring-roast-dark"></span>
-        <span class="mt-1 whitespace-nowrap bg-roast-dark px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cream">
+        <span class="mt-1 whitespace-nowrap bg-roast-dark px-2 py-0.5 font-mono text-[10px] text-cream">
           あなたの好み
         </span>
       </div>
@@ -66,14 +65,8 @@ const beansJson = JSON.stringify(
     <p id="flavor-map-detail-placeholder" class="text-sm leading-relaxed text-bark-light">
       点をクリックすると、味の傾向がここに表示されます。
     </p>
-    <div id="flavor-map-detail-content" class="hidden flex-col items-start gap-3">
-      <BeanIcon id="flavor-map-detail-icon" class="h-16 w-16 text-bark" />
-      <span
-        id="flavor-map-detail-roast"
-        class="bg-bark/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-bark"
-      >
-        &nbsp;
-      </span>
+    <div id="flavor-map-detail-content" class="hidden flex-col items-start gap-2">
+      <span id="flavor-map-detail-roast" class="font-mono text-xs text-bark">&nbsp;</span>
       <p id="flavor-map-detail-name" class="font-display text-lg text-bark"></p>
       <p id="flavor-map-detail-note" class="text-xs leading-relaxed text-bark-light"></p>
     </div>
@@ -94,12 +87,7 @@ const beansJson = JSON.stringify(
   const dataEl = document.getElementById("flavor-map-beans-data");
   const beansData: BeanData[] = dataEl ? JSON.parse(dataEl.textContent || "[]") : [];
 
-  const roastBadgeClass: Record<string, string> = {
-    浅煎り: "bg-leaf text-white",
-    中煎り: "bg-roast text-white",
-    深煎り: "bg-bark text-cream",
-  };
-  const roastIconClass: Record<string, string> = {
+  const roastTextClass: Record<string, string> = {
     浅煎り: "text-leaf-dark",
     中煎り: "text-roast-dark",
     深煎り: "text-bark",
@@ -110,7 +98,6 @@ const beansJson = JSON.stringify(
   const nameEl = document.getElementById("flavor-map-detail-name");
   const roastEl = document.getElementById("flavor-map-detail-roast");
   const noteEl = document.getElementById("flavor-map-detail-note");
-  const iconEl = document.getElementById("flavor-map-detail-icon");
 
   document.querySelectorAll<HTMLButtonElement>("[data-bean-dot]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -127,10 +114,7 @@ const beansJson = JSON.stringify(
       if (noteEl) noteEl.textContent = bean.note;
       if (roastEl) {
         roastEl.textContent = bean.roast;
-        roastEl.className = `px-3 py-1 text-xs font-bold uppercase tracking-wider ${roastBadgeClass[bean.roast]}`;
-      }
-      if (iconEl) {
-        iconEl.setAttribute("class", `h-16 w-16 ${roastIconClass[bean.roast]}`);
+        roastEl.className = `font-mono text-xs ${roastTextClass[bean.roast]}`;
       }
 
       placeholder.classList.add("hidden");
