@@ -1,0 +1,79 @@
+---
+import Layout from "../layouts/Layout.astro";
+import WorkshopCard from "../components/WorkshopCard.astro";
+import { SITE } from "../site.config";
+import { getCollection } from "astro:content";
+
+const featuredWorkshops = (await getCollection("workshops"))
+  .filter((w) => w.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="トップページ">
+  <!-- Hero -->
+  <section class="mx-auto max-w-5xl px-6 pb-16 pt-20 text-center">
+    <p class="text-sm tracking-[0.3em] text-roast-dark">{SITE.nameEn}</p>
+    <h1 class="mt-4 font-display text-3xl leading-relaxed text-bark md:text-5xl">
+      自家焙煎コーヒーと、<br class="md:hidden" />暮らしを手でつくる時間。
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-bark-light md:text-base">
+      {SITE.tagline}。パン教室、コーヒー教室、クラフト教室など、手を動かして何かをつくる時間を小さなお店でご用意しています。
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="/workshops/" class="rounded-full bg-bark px-6 py-3 text-sm font-bold text-cream hover:bg-roast-dark">
+        ワークショップを見る
+      </a>
+      <a href="/coffee/" class="rounded-full border border-bark px-6 py-3 text-sm font-bold text-bark hover:bg-cream-dark">
+        コーヒー豆を見る
+      </a>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="bg-cream-dark py-16">
+    <div class="mx-auto grid max-w-5xl gap-8 px-6 md:grid-cols-3">
+      <div class="rounded-2xl bg-white/60 p-6">
+        <p class="font-display text-lg text-roast-dark">01 / 焙煎</p>
+        <p class="mt-2 text-sm leading-relaxed text-bark-light">
+          店内の焙煎機で少量ずつ豆を煎り、香りと鮮度を大切にしたコーヒーをご用意しています。
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white/60 p-6">
+        <p class="font-display text-lg text-roast-dark">02 / 教室</p>
+        <p class="mt-2 text-sm leading-relaxed text-bark-light">
+          パン作りや焙煎、ハンドドリップなど、少人数制でじっくり学べるワークショップを開催しています。
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white/60 p-6">
+        <p class="font-display text-lg text-roast-dark">03 / 時間</p>
+        <p class="mt-2 text-sm leading-relaxed text-bark-light">
+          手を動かし、香りを感じ、味わう。日常の中にゆっくりとした時間をつくる場所でありたいと考えています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured workshops -->
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <div class="flex items-end justify-between">
+      <h2 class="font-display text-2xl text-bark">人気のワークショップ</h2>
+      <a href="/workshops/" class="text-sm text-roast-dark hover:underline">すべて見る →</a>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {featuredWorkshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
+    </div>
+  </section>
+
+  <!-- Access teaser -->
+  <section class="mx-auto max-w-5xl px-6 pb-20">
+    <div class="rounded-3xl bg-bark px-8 py-12 text-center text-cream">
+      <h2 class="font-display text-2xl">お店へのご案内</h2>
+      <p class="mt-4 text-sm leading-relaxed text-cream/80">
+        {SITE.address}　{SITE.nearestStation}
+      </p>
+      <a href="/access/" class="mt-6 inline-block rounded-full border border-cream/40 px-6 py-3 text-sm hover:bg-cream/10">
+        アクセス詳細を見る
+      </a>
+    </div>
+  </section>
+</Layout>

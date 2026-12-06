@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../site.config";
+---
+
+<Layout title="お店について" description={SITE.description}>
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <p class="text-sm tracking-[0.3em] text-roast-dark">ABOUT</p>
+    <h1 class="mt-4 font-display text-3xl text-bark">お店について</h1>
+
+    <div class="mt-10 space-y-6 text-sm leading-loose text-bark-light">
+      <p>
+        {SITE.name}は、自家焙煎のコーヒー豆を販売する小さなお店です。店内に設置した焙煎機で豆を少量ずつ焼き上げ、焙煎したての香りをそのままお客さまにお届けしています。
+      </p>
+      <p>
+        あわせて、パン教室やコーヒー教室、季節のクラフト教室など、手を動かしてものをつくるワークショップを定期的に開催しています。「つくる」という行為を通して、暮らしの中に小さな発見や楽しみを持ち帰ってもらえたら、という思いで場所づくりをしています。
+      </p>
+      <p>
+        ワークショップはすべて少人数制。講師と参加者の距離が近く、初めての方でも安心して参加いただけます。
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-bark/10 bg-white/60 p-6">
+        <p class="font-display text-lg text-bark">コーヒーへのこだわり</p>
+        <p class="mt-2 text-sm leading-relaxed text-bark-light">
+          生豆の仕入れから焙煎・抽出まで、味の設計を一貫して行っています。焙煎度合いごとの味の違いは「フレーバーマップ」でご紹介しています。
+        </p>
+        <a href="/coffee/" class="mt-3 inline-block text-xs font-bold text-roast-dark hover:underline">コーヒー豆を見る →</a>
+      </div>
+      <div class="rounded-2xl border border-bark/10 bg-white/60 p-6">
+        <p class="font-display text-lg text-bark">ワークショップについて</p>
+        <p class="mt-2 text-sm leading-relaxed text-bark-light">
+          パン・コーヒー・クラフトの3つのジャンルを中心に、季節ごとのメニューを企画しています。
+        </p>
+        <a href="/workshops/" class="mt-3 inline-block text-xs font-bold text-roast-dark hover:underline">ワークショップ一覧 →</a>
+      </div>
+    </div>
+  </section>
+</Layout>

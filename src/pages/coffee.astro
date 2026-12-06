@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FlavorMap from "../components/FlavorMap.astro";
+import { beans, roastColor } from "../data/beans";
+---
+
+<Layout title="コーヒー豆">
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <p class="text-sm tracking-[0.3em] text-roast-dark">COFFEE BEANS</p>
+    <h1 class="mt-4 font-display text-3xl text-bark">自家焙煎コーヒー豆</h1>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-bark-light">
+      店内の焙煎機で少量ずつ煎り上げた豆を量り売りしています。焙煎度合いによる味の違いは下のフレーバーマップをご参考に、店頭でもお好みに合わせてご案内しています。
+    </p>
+
+    <h2 class="mt-16 font-display text-xl text-bark">フレーバーマップ</h2>
+    <p class="mt-2 text-xs text-bark-light">点にカーソルを合わせる（スマートフォンではタップ）と豆の名前が表示されます。</p>
+    <div class="mt-6">
+      <FlavorMap />
+    </div>
+
+    <h2 class="mt-20 font-display text-xl text-bark">ラインナップ</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        beans.map((bean) => (
+          <div class="rounded-2xl border border-bark/10 bg-white/60 p-5">
+            <div class="flex items-center justify-between">
+              <span class={`rounded-full px-3 py-1 text-xs font-bold ${roastColor[bean.roast]}`}>
+                {bean.roast}
+              </span>
+              <span class="text-sm font-bold text-bark">{bean.price}</span>
+            </div>
+            <p class="mt-3 font-display text-base text-bark">{bean.name}</p>
+            <p class="mt-1 text-xs leading-relaxed text-bark-light">{bean.note}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-xs text-bark-light">
+      ※ 価格・ラインナップは仮のものです。実際の商品情報が決まり次第更新します。
+    </p>
+  </section>
+</Layout>

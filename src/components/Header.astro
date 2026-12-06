@@ -1,0 +1,67 @@
+---
+import { SITE } from "../site.config";
+
+const navItems = [
+  { href: "/about/", label: "お店について" },
+  { href: "/coffee/", label: "コーヒー豆" },
+  { href: "/workshops/", label: "ワークショップ" },
+  { href: "/access/", label: "アクセス" },
+  { href: "/contact/", label: "お問い合わせ" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-bark/10 bg-cream/90 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <a href="/" class="font-display text-lg tracking-wide text-bark">
+      {SITE.name}
+    </a>
+
+    <nav class="hidden gap-6 md:flex">
+      {
+        navItems.map((item) => {
+          const isActive =
+            item.href === "/"
+              ? currentPath === "/"
+              : currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                "text-sm transition-colors hover:text-roast-dark",
+                isActive ? "font-bold text-roast-dark" : "text-bark-light",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <a
+      href="/workshops/"
+      class="hidden rounded-full bg-bark px-4 py-2 text-xs font-bold text-cream transition-colors hover:bg-roast-dark md:inline-block"
+    >
+      ワークショップ予約
+    </a>
+
+    <details class="md:hidden">
+      <summary class="list-none rounded border border-bark/20 px-3 py-1 text-sm text-bark">
+        menu
+      </summary>
+      <div class="absolute left-0 right-0 border-b border-bark/10 bg-cream px-6 py-4">
+        <nav class="flex flex-col gap-3">
+          {
+            navItems.map((item) => (
+              <a href={item.href} class="text-sm text-bark-light hover:text-roast-dark">
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>

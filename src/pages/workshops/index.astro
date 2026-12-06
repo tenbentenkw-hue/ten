@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import WorkshopCard from "../../components/WorkshopCard.astro";
+import { getCollection } from "astro:content";
+
+const workshops = (await getCollection("workshops")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categories = ["パン教室", "コーヒー教室", "クラフト教室"] as const;
+---
+
+<Layout title="ワークショップ一覧">
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <p class="text-sm tracking-[0.3em] text-roast-dark">WORKSHOPS</p>
+    <h1 class="mt-4 font-display text-3xl text-bark">ワークショップ一覧</h1>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-bark-light">
+      すべて少人数制・完全予約制です。各教室の詳細ページから予約方法をご確認ください。
+    </p>
+
+    {
+      categories.map((category) => {
+        const items = workshops.filter((w) => w.data.category === category);
+        if (items.length === 0) return null;
+        return (
+          <div class="mt-14">
+            <h2 class="font-display text-xl text-bark">{category}</h2>
+            <div class="mt-6 grid gap-6 md:grid-cols-2">
+              {items.map((workshop) => <WorkshopCard workshop={workshop} />)}
+            </div>
+          </div>
+        );
+      })
+    }
+  </section>
+</Layout>

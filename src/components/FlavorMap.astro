@@ -1,0 +1,36 @@
+---
+import { beans, roastColor } from "../data/beans";
+---
+
+<div class="relative mx-auto aspect-square w-full max-w-xl rounded-3xl border border-bark/15 bg-white/50 p-8">
+  <!-- 軸ラベル -->
+  <span class="absolute left-1/2 top-2 -translate-x-1/2 text-xs font-bold text-bark-light">苦味</span>
+  <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs font-bold text-bark-light">酸味</span>
+  <span class="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-bold text-bark-light">マイルド</span>
+  <span class="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-xs font-bold text-bark-light">コク</span>
+
+  <!-- 軸線 -->
+  <div class="pointer-events-none absolute inset-8 border-l border-t-0 border-bark/15"></div>
+  <div class="pointer-events-none absolute left-8 right-8 top-1/2 border-t border-bark/15"></div>
+  <div class="pointer-events-none absolute bottom-8 top-8 left-1/2 border-l border-bark/15"></div>
+
+  <!-- プロット -->
+  <div class="absolute inset-8">
+    {
+      beans.map((bean) => (
+        <div
+          class="group absolute -translate-x-1/2 -translate-y-1/2"
+          style={{ left: `${bean.strength}%`, top: `${100 - bean.tasteAxis}%` }}
+        >
+          <span
+            class={`block h-3 w-3 rounded-full ring-2 ring-white ${roastColor[bean.roast]}`}
+            aria-hidden="true"
+          />
+          <span class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 w-max max-w-[9rem] -translate-x-1/2 rounded-lg bg-bark px-2 py-1 text-center text-[10px] text-cream opacity-0 shadow transition-opacity group-hover:opacity-100">
+            {bean.name}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>

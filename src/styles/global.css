@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-serif-jp: "Zen Old Mincho", "Noto Serif JP", serif;
+  --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  --color-cream: #faf6ef;
+  --color-cream-dark: #f0e8da;
+  --color-bark: #3f2f22;
+  --color-bark-light: #6b5644;
+  --color-roast: #a9693f;
+  --color-roast-dark: #7c4a28;
+  --color-leaf: #7c8a5e;
+  --color-leaf-dark: #5c6a42;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-bark);
+  font-family: var(--font-sans-jp);
+}
+
+.font-display {
+  font-family: var(--font-serif-jp);
+}

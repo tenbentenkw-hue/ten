@@ -1,0 +1,63 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import { SITE } from "../../site.config";
+
+export async function getStaticPaths() {
+  const workshops = await getCollection("workshops");
+  return workshops.map((workshop) => ({
+    params: { id: workshop.id },
+    props: { workshop },
+  }));
+}
+
+const { workshop } = Astro.props;
+const { title, category, tag, duration, price, capacity, summary } = workshop.data;
+const { Content } = await render(workshop);
+---
+
+<Layout title={title} description={summary}>
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <a href="/workshops/" class="text-xs text-roast-dark hover:underline">← ワークショップ一覧へ</a>
+
+    <div class="mt-4 flex items-center gap-2">
+      <span class="rounded-full bg-bark/10 px-3 py-1 text-xs font-bold text-bark">{category}</span>
+      {tag && <span class="text-xs text-bark-light">{tag}</span>}
+    </div>
+
+    <h1 class="mt-4 font-display text-3xl text-bark">{title}</h1>
+    <p class="mt-4 text-sm leading-relaxed text-bark-light">{summary}</p>
+
+    <dl class="mt-8 grid gap-4 rounded-2xl border border-bark/10 bg-white/60 p-6 text-sm sm:grid-cols-3">
+      <div>
+        <dt class="text-xs font-bold text-bark-light">所要時間</dt>
+        <dd class="mt-1 text-bark">{duration}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold text-bark-light">定員</dt>
+        <dd class="mt-1 text-bark">{capacity}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold text-bark-light">料金</dt>
+        <dd class="mt-1 text-bark">{price}</dd>
+      </div>
+    </dl>
+
+    <div class="prose prose-sm mt-10 max-w-none text-bark-light prose-headings:font-display prose-headings:text-bark">
+      <Content />
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-bark px-8 py-8 text-center text-cream">
+      <p class="font-display text-lg">このワークショップに申し込む</p>
+      <p class="mt-2 text-xs text-cream/70">
+        ※ 予約は外部予約サービスに接続予定です（現在は仮リンクです）
+      </p>
+      <a
+        href={SITE.bookingUrl}
+        class="mt-4 inline-block rounded-full bg-cream px-6 py-3 text-sm font-bold text-bark hover:bg-cream-dark"
+      >
+        予約へ進む
+      </a>
+    </div>
+  </section>
+</Layout>
